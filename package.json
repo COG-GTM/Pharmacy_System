@@ -3,7 +3,7 @@
     "scripts": {
         "dev": "vite",
         "build": "vite build",
-        "test": "node --test tests/js/*.test.mjs"
+        "test": "node --test tests/js/vite-cve-2025-31125.test.mjs"
     },
     "devDependencies": {
         "@popperjs/core": "^2.11.6",

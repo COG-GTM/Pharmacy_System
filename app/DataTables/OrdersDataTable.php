@@ -25,6 +25,7 @@ class OrdersDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
+            ->makeHidden(['pharmacy', 'user', 'doctor'])
             ->addColumn('Pharmacy', function (Order $order) {
                 if ($order->pharmacy) {
                     return $order->pharmacy->pharmacy_name;
@@ -106,14 +107,15 @@ class OrdersDataTable extends DataTable
 
     public function query(Order $model): QueryBuilder
     {
+        $query = $model->newQuery()->with(['pharmacy', 'user', 'doctor.user']);
         if (Auth::user()->hasRole('pharmacy')) {
-            return $model->newQuery()->where('pharmacy_id', Auth::user()->pharmacy->id);
+            return $query->where('pharmacy_id', Auth::user()->pharmacy->id);
         }
         elseif(Auth::user()->hasRole('admin')){
-            return $model->newQuery();
+            return $query;
         }
         elseif (Auth::user()->hasRole('doctor')) {
-            return $model->newQuery()->where('pharmacy_id', Auth::user()->doctor->pharmacy_id);
+            return $query->where('pharmacy_id', Auth::user()->doctor->pharmacy_id);
         }
 
 

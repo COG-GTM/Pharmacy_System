@@ -24,7 +24,17 @@ class OrdersDataTable extends DataTable
      */
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
-        return (new EloquentDataTable($query))
+        // The relations are eager loaded only to batch the per-row lookups below. Yajra would
+        // otherwise let request-supplied "relation.column" names join, sort and search those
+        // tables (e.g. user.password), so resolve such names exactly as without eager loading.
+        $dataTable = new class($query) extends EloquentDataTable {
+            protected function isNotEagerLoaded($relation)
+            {
+                return true;
+            }
+        };
+
+        return $dataTable
             ->makeHidden(['pharmacy', 'user', 'doctor'])
             ->addColumn('Pharmacy', function (Order $order) {
                 if ($order->pharmacy) {

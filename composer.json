@@ -55,7 +55,9 @@
         ],
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
-        ]
+        ],
+        "test": "@php vendor/bin/phpunit",
+        "test:coverage": "@php vendor/bin/phpunit --coverage-text --coverage-clover=coverage/clover.xml"
     },
     "extra": {
         "laravel": {

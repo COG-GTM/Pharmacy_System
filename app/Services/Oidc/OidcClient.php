@@ -112,7 +112,7 @@ class OidcClient extends OpenIDConnectClient
 
         $response = parent::fetchURL($url, $post_body, $headers);
 
-        if (is_string($response) && $this->getResponseCode() === 200) {
+        if (is_string($response) && $this->getResponseCode() === 200 && json_decode($response) !== null) {
             Cache::put($key, $response, (int) config('oidc.cache_ttl', 3600));
         }
 

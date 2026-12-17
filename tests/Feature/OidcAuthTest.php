@@ -47,6 +47,15 @@ class OidcAuthTest extends TestCase
             ->assertJson(['data' => []]);
     }
 
+    public function test_api_user_profile_omits_role_metadata()
+    {
+        $this->withToken($this->oidcToken())
+            ->getJson('/api/user')
+            ->assertOk()
+            ->assertJsonPath('email', 'client@example.test')
+            ->assertJsonMissingPath('roles');
+    }
+
     public function test_api_rejects_missing_token()
     {
         $this->getJson('/api/orders')->assertUnauthorized();

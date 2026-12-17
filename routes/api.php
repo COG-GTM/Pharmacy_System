@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware(['auth.oidc', 'role:client'])->get('/user', function (Request $request) {
-    return $request->user();
+    return $request->user()->withoutRelations();
 });
 
 Route::post('/register', [AuthController::class, 'register'])->name('auth.register');

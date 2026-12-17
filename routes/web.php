@@ -4,6 +4,7 @@ use App\Http\Controllers\AddressController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\PharmacyController;
+use App\Http\Controllers\Auth\OidcLoginController;
 use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\DoctorController;
@@ -36,7 +37,12 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 Auth::routes(["verify" => true]);
 
-Route::group(['middleware' => ['auth']], function () {
+Route::middleware('throttle:20,1')->group(function () {
+    Route::get('/oidc/login', OidcLoginController::class)->name('oidc.login');
+    Route::get('/oidc/callback', OidcLoginController::class)->name('oidc.callback');
+});
+
+Route::group(['middleware' => ['auth.oidc']], function () {
     Route::middleware(['role:admin|pharmacy|doctor|client', 'logs-out-banned-user'])->group(function () {
         Route::controller(StripePaymentController::class)->group(function () {
             Route::get('stripe/{id}', 'stripe')->name('stripe.get');

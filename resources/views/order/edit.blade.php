@@ -70,7 +70,7 @@
                             <div class="col-md-6 mb-3">
                                 <label for="createDoctorName" class="form-label">Doctor Name</label>
                                 <select name="doctor_id" id="doctorEdit" class="form-control">
-                                    @if (auth()->user()->hasRole('admin'))
+                                    @if (OidcIdentity::user()->hasRole('admin'))
                                         @foreach ($pharmacies as $pharmacy)
                                             <option value="" disabled selected hidden></option>
                                             <optgroup label="{{ 'Pharmacy: ' . $pharmacy->pharmacy_name }}">
@@ -81,9 +81,9 @@
                                             </optgroup>
                                         @endforeach
                                     @endif
-                                    @if (auth()->user()->hasRole('pharmacy'))
+                                    @if (OidcIdentity::user()->hasRole('pharmacy'))
                                         @foreach ($pharmacies as $pharmacy)
-                                            @if ($pharmacy->id == auth()->user()->pharmacy->id)
+                                            @if ($pharmacy->id == OidcIdentity::user()->pharmacy->id)
                                                 <option value="" disabled selected hidden></option>
                                                 <optgroup label="{{ 'Pharmacy: ' . $pharmacy->pharmacy_name }}">
                                                     @foreach ($pharmacy->doctors as $doctor)
@@ -94,8 +94,8 @@
                                             @endif
                                         @endforeach
                                     @endif
-                                    @if(auth()->user()->hasRole('doctor'))
-                                        <option value="{{ auth()->user()->doctor->id }}">{{ auth()->user()->name }}</option>
+                                    @if(OidcIdentity::user()->hasRole('doctor'))
+                                        <option value="{{ OidcIdentity::user()->doctor->id }}">{{ OidcIdentity::user()->name }}</option>
                                     @endif
                                 </select>
                             </div>

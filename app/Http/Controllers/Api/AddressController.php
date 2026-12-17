@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Auth\OidcIdentity;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreAddressRequest;
 use App\Http\Resources\Api\AddressResource;
@@ -13,7 +14,7 @@ class AddressController extends Controller
 {
     public function index()
     {
-        $auth_user = auth()->user();
+        $auth_user = OidcIdentity::user();
         $client = Client::where("user_id", '=', $auth_user->id)->first();
         $addresses = Address::where("client_id", $client->id)->get();
         if ($addresses->count() > 0)
@@ -24,7 +25,7 @@ class AddressController extends Controller
 
     public function show($address_id)
     {
-        $auth_user = auth()->user();
+        $auth_user = OidcIdentity::user();
         $client = Client::where("user_id", '=', $auth_user->id)->first();
         $address = Address::where("client_id", $client->id)->find($address_id);
         if ($address)
@@ -35,7 +36,7 @@ class AddressController extends Controller
     public function store(StoreAddressRequest $request)
     {
         try {
-            $auth_user = auth()->user();
+            $auth_user = OidcIdentity::user();
             $client = Client::where("user_id", '=', $auth_user->id)->first();
             $addressData = [];
             $addressData['client_id'] = $client->id;
@@ -58,7 +59,7 @@ class AddressController extends Controller
     {
         if (is_numeric($address_id)) {
             try {
-                $auth_user = auth()->user();
+                $auth_user = OidcIdentity::user();
                 $client = Client::where("user_id", '=', $auth_user->id)->first();
                 $address = Address::where("client_id", $client->id)->find($address_id);
                 $addressData = [];
@@ -81,7 +82,7 @@ class AddressController extends Controller
     }
     public function destroy($address_id)
     {
-        $auth_user = auth()->user();
+        $auth_user = OidcIdentity::user();
         $client = Client::where("user_id", '=', $auth_user->id)->first();
         $address = Address::where("client_id", $client->id)->find($address_id);
         if ($address) {

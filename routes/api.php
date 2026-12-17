@@ -22,15 +22,15 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::middleware(['auth.oidc', 'role:client'])->get('/user', function (Request $request) {
+    return $request->user()->withoutRelations();
 });
 
 Route::post('/register', [AuthController::class, 'register'])->name('auth.register');
 Route::post('/login', [AuthController::class, 'getToken'])->name('auth.getToken'); // /sanctum/token
 Route::get('email/resend/{id}', [AuthController::class, 'resend'])->name('verification.resend');
 
-Route::middleware(['auth:sanctum', 'verified'])->group(function () {
+Route::middleware(['auth.oidc', 'role:client'])->group(function () {
 
     Route::put('/client/{id}', [ClientController::class, 'update']);
     Route::get('/client/{id}', [ClientController::class, 'index']);

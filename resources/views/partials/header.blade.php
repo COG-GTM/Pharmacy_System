@@ -44,7 +44,7 @@
                 <i class="fas fa-th-large"></i>
             </a>
         </li>
-        @guest
+        @if (! request()->attributes->has(\App\Auth\OidcIdentity::USER))
             @if (Route::has('login'))
                 <li class="nav-item">
                     <a class="nav-link active" href="{{ route('oidc.login') }}">{{ __('Login') }}</a>
@@ -70,6 +70,6 @@
                 </a>
             </li>
 
-        @endguest
+        @endif
     </ul>
 </nav>

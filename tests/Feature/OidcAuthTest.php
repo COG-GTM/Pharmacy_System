@@ -117,6 +117,36 @@ class OidcAuthTest extends TestCase
             ->assertUnauthorized();
     }
 
+    public function test_api_is_limited_to_clients()
+    {
+        $this->withToken($this->oidcToken(['email' => 'admin@example.test']))
+            ->getJson('/api/orders')
+            ->assertForbidden();
+    }
+
+    public function test_api_rejects_id_token_as_bearer()
+    {
+        $this->withToken($this->oidcToken(['nonce' => 'abc']))
+            ->getJson('/api/orders')
+            ->assertUnauthorized();
+    }
+
+    public function test_banned_user_is_rejected()
+    {
+        User::where('email', 'client@example.test')->update(['banned_at' => now()]);
+
+        $this->withToken($this->oidcToken())
+            ->getJson('/api/orders')
+            ->assertUnauthorized();
+    }
+
+    public function test_request_records_last_login()
+    {
+        $this->withToken($this->oidcToken())->getJson('/api/orders')->assertOk();
+
+        $this->assertNotNull(User::where('email', 'client@example.test')->value('last_login'));
+    }
+
     public function test_dashboard_redirects_to_oidc_login_without_session_token()
     {
         $this->get('/revenue')->assertRedirect(route('oidc.login'));
@@ -135,6 +165,13 @@ class OidcAuthTest extends TestCase
             ->getJson('/status/statusbarchart')
             ->assertOk()
             ->assertJson(['labels' => ['New', 'Processing', 'WaitingForUserConfirmation', 'Canceled', 'Delivered']]);
+    }
+
+    public function test_home_accepts_oidc_session()
+    {
+        $this->withSession(['oidc' => ['id_token' => $this->oidcToken(['email' => 'admin@example.test'])]])
+            ->get('/home')
+            ->assertOk();
     }
 
     public function test_dashboard_drops_expired_session_id_token()

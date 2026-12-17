@@ -3,12 +3,15 @@
 namespace App\Http\Middleware;
 
 use App\Auth\OidcIdentity;
+use App\Models\User;
 use App\Services\Oidc\OidcClient;
+use Carbon\Carbon;
 use Closure;
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class AuthenticateWithOidc
+class AuthenticateWithOidc implements AuthenticatesRequests
 {
     public const SESSION_ID_TOKEN = 'oidc.id_token';
 
@@ -21,6 +24,12 @@ class AuthenticateWithOidc
     {
         $token = $request->bearerToken() ?? ($request->hasSession() ? $request->session()->get(self::SESSION_ID_TOKEN) : null);
         $claims = is_string($token) ? app(OidcClient::class)->validateToken($token) : null;
+
+        // ID tokens (which carry the sign-in nonce) are only accepted from the dashboard session.
+        if ($request->bearerToken() && isset($claims->nonce)) {
+            $claims = null;
+        }
+
         $user = $claims ? OidcIdentity::resolve($claims) : null;
 
         if (! $user) {
@@ -39,6 +48,10 @@ class AuthenticateWithOidc
 
         $request->attributes->set(OidcIdentity::CLAIMS, $claims);
         $request->attributes->set(OidcIdentity::USER, $user);
+
+        if (! $user->last_login || Carbon::parse($user->last_login)->lt(now()->subDay())) {
+            User::whereKey($user->id)->update(['last_login' => now()]);
+        }
 
         // Role, ban and e-mail verification middleware read the request user.
         Auth::setUser($user);

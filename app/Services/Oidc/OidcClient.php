@@ -34,7 +34,7 @@ class OidcClient extends OpenIDConnectClient
         try {
             $header = $this->decodeJWT($jwt, 0);
 
-            if (! is_object($header) || ! in_array($header->alg ?? null, static::ALLOWED_ALGORITHMS, true) || ! $this->verifyJWTSignature($jwt)) {
+            if (! is_object($header) || ! in_array($header->alg ?? null, static::ALLOWED_ALGORITHMS, true) || ! $this->verifyWithKeyRefresh($jwt)) {
                 return null;
             }
         } catch (OpenIDConnectClientException $e) {
@@ -55,6 +55,25 @@ class OidcClient extends OpenIDConnectClient
         $active = ! isset($claims->nbf) || $claims->nbf <= $now + $this->tokenLeeway;
 
         return ($valid_issuer && $valid_audience && $not_expired && $active) ? $claims : null;
+    }
+
+    /**
+     * Verify the signature, refetching the JWKS (at most once a minute) when the
+     * token is signed with a key the cached set does not contain yet.
+     */
+    protected function verifyWithKeyRefresh(string $jwt): bool
+    {
+        try {
+            return $this->verifyJWTSignature($jwt);
+        } catch (OpenIDConnectClientException $e) {
+            if (! Cache::add('oidc.jwks_refreshed', true, 60)) {
+                throw $e;
+            }
+
+            Cache::forget('oidc.' . sha1($this->getProviderConfigValue('jwks_uri')));
+
+            return $this->verifyJWTSignature($jwt);
+        }
     }
 
     /**

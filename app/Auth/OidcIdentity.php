@@ -28,7 +28,7 @@ class OidcIdentity
     }
 
     /**
-     * Map validated claims to the local account with the same verified e-mail.
+     * Map validated claims to the local, non-banned account with the same verified e-mail.
      */
     public static function resolve(object $claims): ?User
     {
@@ -38,6 +38,8 @@ class OidcIdentity
             return null;
         }
 
-        return User::where('email', $email)->first();
+        $user = User::where('email', $email)->first();
+
+        return $user && ! $user->isBanned() ? $user : null;
     }
 }

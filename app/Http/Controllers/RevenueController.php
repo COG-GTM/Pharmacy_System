@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use App\Auth\OidcIdentity;
 use App\DataTables\RevenuesDataTable;
 use App\Models\Order;
 use App\Models\Pharmacy;

@@ -22,6 +22,8 @@ abstract class DatabaseTestCase extends TestCase
 
     private static int $nationalId = 29001010000000;
 
+    private static int $areaId = 10000;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -56,7 +58,7 @@ abstract class DatabaseTestCase extends TestCase
     protected function createArea(array $attributes = []): Area
     {
         return Area::create(array_merge([
-            'id' => random_int(10000, 99999),
+            'id' => ++self::$areaId,
             'name' => 'Nasr City',
             'address' => '1 Test Street',
             'country_id' => self::COUNTRY_ID,

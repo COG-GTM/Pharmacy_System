@@ -53,6 +53,11 @@ class AuthenticateWithOidc implements AuthenticatesRequests
             User::whereKey($user->id)->update(['last_login' => now()]);
         }
 
+        // The provider verified the address (see OidcIdentity::resolve).
+        if (! $user->hasVerifiedEmail()) {
+            $user->markEmailAsVerified();
+        }
+
         // Role, ban and e-mail verification middleware read the request user.
         Auth::setUser($user);
 

@@ -203,6 +203,22 @@ class OidcAuthTest extends TestCase
         $response->assertSessionHas('oidc_flow.openid_connect_nonce');
     }
 
+    public function test_callback_rejects_mismatched_state()
+    {
+        $this->fakeOidcProvider();
+
+        $this->withSession(['oidc_flow' => ['openid_connect_state' => 'expected']])
+            ->get(route('oidc.callback', ['code' => 'abc', 'state' => 'forged']))
+            ->assertUnauthorized();
+    }
+
+    public function test_api_rejects_email_differing_in_case()
+    {
+        $this->withToken($this->oidcToken(['email' => 'CLIENT@example.test']))
+            ->getJson('/api/orders')
+            ->assertUnauthorized();
+    }
+
     public function test_identity_is_unavailable_outside_oidc_routes()
     {
         $this->expectException(AuthenticationException::class);

@@ -37,8 +37,10 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 Auth::routes(["verify" => true]);
 
-Route::get('/oidc/login', OidcLoginController::class)->name('oidc.login');
-Route::get('/oidc/callback', OidcLoginController::class)->name('oidc.callback');
+Route::middleware('throttle:20,1')->group(function () {
+    Route::get('/oidc/login', OidcLoginController::class)->name('oidc.login');
+    Route::get('/oidc/callback', OidcLoginController::class)->name('oidc.callback');
+});
 
 Route::group(['middleware' => ['auth.oidc']], function () {
     Route::middleware(['role:admin|pharmacy|doctor|client', 'logs-out-banned-user'])->group(function () {

@@ -40,6 +40,7 @@ class OidcIdentity
 
         $user = User::where('email', $email)->first();
 
-        return $user && ! $user->isBanned() ? $user : null;
+        // The column collation is case-insensitive; require the exact verified address.
+        return $user && $user->email === $email && ! $user->isBanned() ? $user : null;
     }
 }

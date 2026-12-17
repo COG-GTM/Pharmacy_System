@@ -36,6 +36,7 @@ jobs:
 
       - name: Publish coverage summary
         if: always()
+        shell: bash
         run: |
           echo '### Line coverage (app/)' >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"

@@ -22,7 +22,7 @@ trait UsesSqliteSchema
 
     protected function setUpSqliteSchema(): void
     {
-        config(['database.default' => 'sqlite', 'database.connections.sqlite.database' => ':memory:']);
+        config(['database.default' => 'sqlite', 'database.connections.sqlite.url' => null, 'database.connections.sqlite.database' => ':memory:']);
 
         Schema::create('clients', function (Blueprint $table) {
             $table->unsignedBigInteger('id')->primary();

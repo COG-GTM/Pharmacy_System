@@ -35,8 +35,10 @@ class OidcLoginController extends Controller
             abort(403, 'No account is linked to this identity.');
         }
 
+        // Drop any legacy guard login so AuthenticateSession does not keep (or compare
+        // against) a previous user's password hash.
+        Auth::logout();
         $request->session()->regenerate();
-        // AuthenticateSession would otherwise compare the new user against a previous user's password hash.
         $request->session()->forget('password_hash_' . Auth::getDefaultDriver());
         $request->session()->put(AuthenticateWithOidc::SESSION_ID_TOKEN, $id_token);
 

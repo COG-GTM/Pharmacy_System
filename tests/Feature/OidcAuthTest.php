@@ -153,6 +153,13 @@ class OidcAuthTest extends TestCase
         $this->get('/revenue')->assertRedirect(route('oidc.login'));
     }
 
+    public function test_dashboard_rejects_bearer_token()
+    {
+        $this->withToken($this->oidcToken(['email' => 'admin@example.test']))
+            ->get('/revenue')
+            ->assertRedirect(route('oidc.login'));
+    }
+
     public function test_dashboard_ignores_legacy_session_login()
     {
         $this->actingAs(User::where('email', 'admin@example.test')->first())

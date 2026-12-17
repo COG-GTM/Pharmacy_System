@@ -22,11 +22,13 @@ class AuthenticateWithOidc implements AuthenticatesRequests
      */
     public function handle(Request $request, Closure $next)
     {
-        $token = $request->bearerToken() ?? ($request->hasSession() ? $request->session()->get(self::SESSION_ID_TOKEN) : null);
+        // Bearer tokens are only accepted on the API; the dashboard only trusts its session.
+        $bearer = $request->is('api/*') ? $request->bearerToken() : null;
+        $token = $bearer ?? ($request->hasSession() ? $request->session()->get(self::SESSION_ID_TOKEN) : null);
         $claims = is_string($token) ? app(OidcClient::class)->validateToken($token) : null;
 
         // ID tokens (which carry the sign-in nonce) are only accepted from the dashboard session.
-        if ($request->bearerToken() && isset($claims->nonce)) {
+        if ($bearer && isset($claims->nonce)) {
             $claims = null;
         }
 
@@ -37,7 +39,7 @@ class AuthenticateWithOidc implements AuthenticatesRequests
                 $request->session()->forget(self::SESSION_ID_TOKEN);
             }
 
-            if ($request->bearerToken() || $request->expectsJson() || $request->is('api/*')) {
+            if ($bearer || $request->expectsJson() || $request->is('api/*')) {
                 return response()->json(['message' => 'Unauthenticated.', 'error' => 'invalid_token'], 401, [
                     'WWW-Authenticate' => 'Bearer error="invalid_token"',
                 ]);

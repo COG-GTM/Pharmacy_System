@@ -13,6 +13,8 @@ class OidcClient extends OpenIDConnectClient
 
     protected int $tokenLeeway;
 
+    protected bool $refreshing = false;
+
     public function __construct()
     {
         parent::__construct(config('oidc.issuer'), config('oidc.client_id'), config('oidc.client_secret'));
@@ -70,9 +72,14 @@ class OidcClient extends OpenIDConnectClient
                 throw $e;
             }
 
-            Cache::forget('oidc.' . sha1($this->getProviderConfigValue('jwks_uri')));
+            // Refetch bypassing the cache; the cached set is only replaced on success.
+            $this->refreshing = true;
 
-            return parent::verifyJWTSignature($jwt);
+            try {
+                return parent::verifyJWTSignature($jwt);
+            } finally {
+                $this->refreshing = false;
+            }
         }
     }
 
@@ -99,7 +106,7 @@ class OidcClient extends OpenIDConnectClient
 
         $key = 'oidc.' . sha1($url);
 
-        if ($cached = Cache::get($key)) {
+        if (! $this->refreshing && $cached = Cache::get($key)) {
             return $cached;
         }
 

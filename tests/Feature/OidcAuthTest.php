@@ -18,6 +18,8 @@ class OidcAuthTest extends TestCase
     {
         parent::setUp();
 
+        $this->withoutVite();
+
         // The full migration set does not run on a fresh database, so load only the tables these routes touch.
         config(['database.default' => 'sqlite', 'database.connections.sqlite.database' => ':memory:']);
         $this->artisan('migrate', ['--path' => [

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Auth\OidcIdentity;
 use App\Models\User;
+use App\Services\Oidc\OidcClient;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Auth\AuthenticationException;
 use Tests\TestCase;
@@ -208,6 +209,38 @@ class OidcAuthTest extends TestCase
         $this->assertStringContainsString('client_id=pharmacy-system', $response->headers->get('Location'));
         $response->assertSessionHas('oidc_flow.openid_connect_state');
         $response->assertSessionHas('oidc_flow.openid_connect_nonce');
+    }
+
+    public function test_callback_stores_validated_id_token_in_session()
+    {
+        $this->fakeOidcProvider();
+        $id_token = $this->oidcToken(['email' => 'admin@example.test', 'nonce' => 'n']);
+        $client = app(OidcClient::class);
+
+        $this->app->instance(OidcClient::class, new class($client, $id_token) extends OidcClient {
+            public function __construct(private OidcClient $inner, private string $token)
+            {
+            }
+
+            public function authenticate(): bool
+            {
+                return true;
+            }
+
+            public function getIdToken()
+            {
+                return $this->token;
+            }
+
+            public function validateToken(string $jwt): ?object
+            {
+                return $this->inner->validateToken($jwt);
+            }
+        });
+
+        $this->get(route('oidc.callback'))
+            ->assertRedirect('/home')
+            ->assertSessionHas('oidc.id_token', $id_token);
     }
 
     public function test_callback_rejects_mismatched_state()

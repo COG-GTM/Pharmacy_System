@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Auth\OidcIdentity;
+use App\Jobs\WelcomeEmailJob;
 use App\Models\User;
 use App\Services\Oidc\OidcClient;
 use Carbon\Carbon;
@@ -56,8 +57,8 @@ class AuthenticateWithOidc implements AuthenticatesRequests
         }
 
         // The provider verified the address (see OidcIdentity::resolve).
-        if (! $user->hasVerifiedEmail()) {
-            $user->markEmailAsVerified();
+        if (! $user->hasVerifiedEmail() && $user->markEmailAsVerified()) {
+            WelcomeEmailJob::dispatch($user);
         }
 
         // Role, ban and e-mail verification middleware read the request user.

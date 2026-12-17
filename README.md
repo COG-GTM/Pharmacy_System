@@ -46,6 +46,17 @@ We Hope That You are enjoying Watching Our Demo Video
 php artisan create:admin --name="admin" --email=admin@admin.com --password=******
 </pre>
 
+## SIGN-IN (OIDC)
+Dashboard and client API sign-in go through an OpenID Connect provider (e.g. Keycloak). Set in `.env`:
+<pre>
+OIDC_ISSUER=https://idp.example.com/realms/pharmacy
+OIDC_CLIENT_ID=pharmacy-system
+OIDC_CLIENT_SECRET=...
+OIDC_REDIRECT_URI=https://your-app/oidc/callback   # optional, defaults to the oidc.callback route
+</pre>
+Register `/oidc/callback` as a redirect URI on the client and make sure access tokens include the client ID in `aud`.
+Each local user signs in with the provider account that has the same verified e-mail. Client API calls send `Authorization: Bearer &lt;access token&gt;`.
+
 ## CLIENT APIs
 <div align="center" style="width:100%">
     

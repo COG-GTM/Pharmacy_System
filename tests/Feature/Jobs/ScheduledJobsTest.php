@@ -19,6 +19,7 @@ class ScheduledJobsTest extends DatabaseTestCase
         $area = $this->createArea();
         $lowPriority = $this->createPharmacy(['area_id' => $area->id, 'priority' => 1]);
         $highPriority = $this->createPharmacy(['area_id' => $area->id, 'priority' => 5]);
+        $this->createPharmacy(['area_id' => $this->createArea()->id, 'priority' => 10]);
         $client = $this->createClient();
         $address = $this->createAddress($client, $area);
         $order = $this->createOrder($lowPriority, $client, ['delivering_address_id' => $address->id]);

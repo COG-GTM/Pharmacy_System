@@ -49,6 +49,7 @@ class OidcAuthTest extends TestCase
     public function test_api_rejects_missing_token()
     {
         $this->getJson('/api/orders')->assertUnauthorized();
+        $this->get('/api/orders')->assertUnauthorized();
     }
 
     public function test_api_rejects_legacy_sanctum_token()

@@ -37,7 +37,7 @@ class AuthenticateWithOidc implements AuthenticatesRequests
                 $request->session()->forget(self::SESSION_ID_TOKEN);
             }
 
-            if ($request->bearerToken() || $request->expectsJson()) {
+            if ($request->bearerToken() || $request->expectsJson() || $request->is('api/*')) {
                 return response()->json(['message' => 'Unauthenticated.', 'error' => 'invalid_token'], 401, [
                     'WWW-Authenticate' => 'Bearer error="invalid_token"',
                 ]);

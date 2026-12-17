@@ -10,24 +10,26 @@ class DoctorManagementTest extends DatabaseTestCase
     public function test_doctor_index_scopes_pharmacies_by_role()
     {
         $pharmacy = $this->createPharmacy();
-        $this->createPharmacy();
+        $this->createDoctor($this->createPharmacy());
         $doctor = $this->createDoctor($pharmacy);
 
         $this->signIn('admin');
         $this->app->forgetInstance('datatables.request');
         $this->get('/doctors')->assertOk()->assertViewHas('pharmacies', fn ($pharmacies) => $pharmacies->count() === 2);
         $this->app->forgetInstance('datatables.request');
-        $this->getJson('/doctors', ['X-Requested-With' => 'XMLHttpRequest'])->assertOk()->assertJsonPath('recordsTotal', 1);
+        $this->getJson('/doctors', ['X-Requested-With' => 'XMLHttpRequest'])->assertOk()->assertJsonPath('recordsTotal', 2);
 
         $this->signIn($pharmacy->user);
         $this->app->forgetInstance('datatables.request');
         $this->get('/doctors')->assertOk()->assertViewHas('pharmacies', fn ($pharmacies) => $pharmacies->pluck('id')->all() === [$pharmacy->id]);
         $this->app->forgetInstance('datatables.request');
-        $this->getJson('/doctors', ['X-Requested-With' => 'XMLHttpRequest'])->assertOk()->assertJsonPath('recordsTotal', 1);
+        $this->getJson('/doctors', ['X-Requested-With' => 'XMLHttpRequest'])->assertOk()->assertJsonPath('recordsTotal', 1)->assertJsonPath('data.0.id', $doctor->id);
 
         $this->signIn($doctor->user);
         $this->app->forgetInstance('datatables.request');
         $this->get('/doctors')->assertOk()->assertViewHas('doctors', fn ($found) => $found->is($doctor));
+        $this->app->forgetInstance('datatables.request');
+        $this->getJson('/doctors', ['X-Requested-With' => 'XMLHttpRequest'])->assertOk()->assertJsonPath('recordsTotal', 1)->assertJsonPath('data.0.id', $doctor->id);
     }
 
     public function test_pharmacy_creates_banned_doctor()

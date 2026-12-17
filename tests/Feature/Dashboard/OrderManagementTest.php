@@ -15,6 +15,7 @@ class OrderManagementTest extends DatabaseTestCase
         $area = $this->createArea();
         $pharmacy = $this->createPharmacy(['area_id' => $area->id]);
         $doctor = $this->createDoctor($pharmacy);
+        $doctor->user->update(['name' => 'Mona Adel']);
         $client = $this->createClient(['name' => 'Karim']);
         $address = $this->createAddress($client, $area);
 

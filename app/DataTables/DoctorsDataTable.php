@@ -2,11 +2,11 @@
 
 namespace App\DataTables;
 
+use App\Auth\OidcIdentity;
 use App\Models\Doctor;
 use App\Models\Pharmacy;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
-use Illuminate\Support\Facades\Auth;
 use Psy\Readline\Hoa\Console;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
@@ -53,7 +53,7 @@ class DoctorsDataTable extends DataTable
                                     <div>
                                         <button type="button" class="btn btn-primary rounded" onclick="doctorshowmodalShow(event)" id="{{$id}}" data-bs-toggle="modal" data-bs-target="#show-doctor">Show</button>
                                     </div>
-                                    @if(!Auth::user()->hasRole("doctor"))
+                                    @if(!OidcIdentity::user()->hasRole("doctor"))
                                     <div>
                                         <form method="post" class="delete_item" action="{{Route("doctors.destroy",$id)}}">
                                             @csrf
@@ -100,7 +100,7 @@ class DoctorsDataTable extends DataTable
 
     public function query(Doctor $model): QueryBuilder
     {
-        $user = auth()->user();
+        $user = OidcIdentity::user();
         if ($user->hasRole('pharmacy')) {
             $pharmacyId = $user->pharmacy->id;
             return $model->newQuery()->where('pharmacy_id', $pharmacyId)->withBanned();
@@ -147,12 +147,12 @@ class DoctorsDataTable extends DataTable
             Column::computed('Email')->addClass('text-center')->addClass('align-middle'),
             Column::computed('Created At','Created At')->addClass('text-center')->addClass('align-middle')->width(100)
             ];
-        if (auth()->user()->hasRole('admin')) {
+        if (OidcIdentity::user()->hasRole('admin')) {
             $columns[] = Column::computed('Assigned Pharmacy')->addClass('text-center')->addClass('align-middle');
             $columns[] = Column::computed('is_banned','Is Banned')->addClass('text-center')->addClass('align-middle');
             $columns[] = Column::computed('Ban/UnBan')->addClass('text-center')->addClass('align-middle');
         }
-        elseif (Auth::user()->hasRole('pharmacy')) {
+        elseif (OidcIdentity::user()->hasRole('pharmacy')) {
             $columns[] = Column::computed('is_banned','Is Banned')->addClass('text-center')->addClass('align-middle');
             $columns[] = Column::computed('Ban/UnBan')->addClass('text-center')->addClass('align-middle');
         }

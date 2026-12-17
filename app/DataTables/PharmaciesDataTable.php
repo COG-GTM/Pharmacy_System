@@ -2,10 +2,10 @@
 
 namespace App\DataTables;
 
+use App\Auth\OidcIdentity;
 use App\Models\Pharmacy;
 use Attribute;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
-use Illuminate\Support\Facades\Auth;
 use League\CommonMark\Extension\Attributes\Node\Attributes;
 use PhpParser\Node\Stmt\Return_;
 use Yajra\DataTables\EloquentDataTable;
@@ -40,7 +40,7 @@ class PharmaciesDataTable extends DataTable
                 return '<img src="' . asset("storage/pharmacies_Images/" . $pharmacy->avatar_image) . '" width="40" class="img-circle" align="center" />';
             })
             ->addColumn('actions', function (Pharmacy $pharmacy) {
-                if (Auth::user()->hasRole('admin')) {
+                if (OidcIdentity::user()->hasRole('admin')) {
                     if ($pharmacy->deleted_at) {
                         return "
                         <div class='d-flex flex-row justify-content-center btn-group btn-group-toggle' data-toggle='buttons'>
@@ -78,7 +78,7 @@ class PharmaciesDataTable extends DataTable
                         </div>";
                     }
                 }
-                if (Auth::user()->hasRole('pharmacy')) {
+                if (OidcIdentity::user()->hasRole('pharmacy')) {
 
                     return "
                         <div class='d-flex flex-row justify-content-center btn-group btn-group-toggle' data-toggle='buttons'>
@@ -110,7 +110,7 @@ class PharmaciesDataTable extends DataTable
     */
     public function query(Pharmacy $model): QueryBuilder
     {
-        $user = auth()->user();
+        $user = OidcIdentity::user();
         if ($user->hasRole('admin')) {
             return $model->newQuery()->withTrashed();
         } else if ($user->hasRole('pharmacy')) {

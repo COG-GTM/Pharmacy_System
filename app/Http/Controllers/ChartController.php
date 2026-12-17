@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Auth\OidcIdentity;
 use App\Models\Doctor;
 use App\Models\Order;
 use App\Models\Pharmacy;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class ChartController extends Controller
 {
     public function statusData()
     {
-        $user = Auth::user();
+        $user = OidcIdentity::user();
 
         if ($user->hasRole('admin')) {
             $orders = Order::all()->groupBy('status');

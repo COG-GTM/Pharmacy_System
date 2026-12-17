@@ -47,7 +47,7 @@
         @guest
             @if (Route::has('login'))
                 <li class="nav-item">
-                    <a class="nav-link active" href="{{ route('login') }}">{{ __('Login') }}</a>
+                    <a class="nav-link active" href="{{ route('oidc.login') }}">{{ __('Login') }}</a>
                 </li>
             @endif
         @else
@@ -55,18 +55,18 @@
                 <a id="navbarDropdown" class="nav-link" href="{{ route('index') }}" role="button"
                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                     @role('pharmacy')
-                    <img src="{{ asset('storage/pharmacies_Images/' . (Auth::user()->pharmacy->avatar_image))}}" class="img-circle elevation-2 me-1" alt="User Image"
+                    <img src="{{ asset('storage/pharmacies_Images/' . (OidcIdentity::user()->pharmacy->avatar_image))}}" class="img-circle elevation-2 me-1" alt="User Image"
                         width="30">
                     @endrole
                     @role('doctor')
-                    <img src="{{ asset('storage/doctors_Images/' . (Auth::user()->doctor->avatar_image))}}" class="img-circle elevation-2 me-1" alt="User Image"
+                    <img src="{{ asset('storage/doctors_Images/' . (OidcIdentity::user()->doctor->avatar_image))}}" class="img-circle elevation-2 me-1" alt="User Image"
                         width="30">
                     @endrole
                     @role('admin')
                     <img src="dist/img/admin.jpg" class="img-circle elevation-2 me-1" alt="User Image"
                         width="30">
                     @endrole
-                    {{ Auth::user()->name }}
+                    {{ OidcIdentity::user()->name }}
                 </a>
             </li>
 

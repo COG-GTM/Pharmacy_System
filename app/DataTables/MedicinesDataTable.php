@@ -2,6 +2,7 @@
 
 namespace App\DataTables;
 
+use App\Auth\OidcIdentity;
 use App\Models\Medicine;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Yajra\DataTables\EloquentDataTable;
@@ -27,7 +28,7 @@ class MedicinesDataTable extends DataTable
             ->addColumn(
                 'actions',
                 '
-                @if (auth()->user()->hasRole("admin"))
+                @if (OidcIdentity::user()->hasRole("admin"))
                     <div class="d-flex flex-row justify-content-center btn-group btn-group-toggle" data-toggle="buttons">
                         <div class="d-flex flex-row gap-1">
                             <button type="button" class="btn btn-success rounded me-2"  onclick="editmodalShow(event)" id="{{$id}}"  data-bs-toggle="modal" data-bs-target="#edit_med">Edit</button>
@@ -87,7 +88,7 @@ class MedicinesDataTable extends DataTable
             Column::computed('quantity')->addClass('text-center')->addClass('align-middle'),
             Column::computed('Price')->addClass('text-center')->addClass('align-middle')
         ];
-        if (auth()->user()->hasRole('admin')) {
+        if (OidcIdentity::user()->hasRole('admin')) {
             $columns[] = Column::computed('actions')
                 ->exportable(false)
                 ->printable(false)

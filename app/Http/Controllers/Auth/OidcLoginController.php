@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Auth\OidcIdentity;
+use App\Http\Controllers\Controller;
+use App\Http\Middleware\AuthenticateWithOidc;
+use App\Services\Oidc\OidcClient;
+use Illuminate\Http\Request;
+use Jumbojett\OpenIDConnectClientException;
+
+class OidcLoginController extends Controller
+{
+    /**
+     * Start the authorization code flow, or finish it on the provider callback.
+     */
+    public function __invoke(Request $request, OidcClient $client)
+    {
+        try {
+            $client->authenticate();
+        } catch (OpenIDConnectClientException $e) {
+            abort(401, 'OIDC sign-in failed.');
+        }
+
+        $id_token = $client->getIdToken();
+        $claims = $client->validateToken($id_token);
+
+        if (! $claims || ! OidcIdentity::resolve($claims)) {
+            abort(403, 'No account is linked to this identity.');
+        }
+
+        $request->session()->regenerate();
+        $request->session()->put(AuthenticateWithOidc::SESSION_ID_TOKEN, $id_token);
+
+        return redirect()->intended(route('index'));
+    }
+}

@@ -60,18 +60,18 @@
                         <label for="createPharmacyName" class="form-label">Pharmacy Name</label>
                         <select name="pharmacy_id" id="pharmacySelect" class="form-control">
                             <option value="" disabled selected hidden></option>
-                            @if (auth()->user()->hasRole('admin'))
+                            @if (OidcIdentity::user()->hasRole('admin'))
                                 @foreach ($pharmacies as $pharmacy)
                                     <option value="{{ $pharmacy->id }}">{{ $pharmacy->pharmacy_name }}</option>
                                 @endforeach
                             @endif
-                            @if (auth()->user()->hasRole('doctor'))
-                                <option value="{{ auth()->user()->doctor->pharmacy->id }}" selected>
-                                    {{ auth()->user()->doctor->pharmacy->pharmacy_name }}</option>
+                            @if (OidcIdentity::user()->hasRole('doctor'))
+                                <option value="{{ OidcIdentity::user()->doctor->pharmacy->id }}" selected>
+                                    {{ OidcIdentity::user()->doctor->pharmacy->pharmacy_name }}</option>
                             @endif
-                            @if (auth()->user()->hasRole('pharmacy'))
-                                <option value="{{ auth()->user()->pharmacy->id }}" selected>
-                                    {{ auth()->user()->pharmacy->pharmacy_name }}</option>
+                            @if (OidcIdentity::user()->hasRole('pharmacy'))
+                                <option value="{{ OidcIdentity::user()->pharmacy->id }}" selected>
+                                    {{ OidcIdentity::user()->pharmacy->pharmacy_name }}</option>
                             @endif
                         </select>
                     </div>
@@ -79,7 +79,7 @@
                         <label for="createDoctorName" class="form-label">Doctor Name</label>
                         <select name="doctor_id" id="doctorSelect" class="form-control">
                             <option value="" disabled selected hidden></option>
-                            @if (auth()->user()->hasRole('admin'))
+                            @if (OidcIdentity::user()->hasRole('admin'))
                                 @foreach ($pharmacies as $pharmacy)
                                 <optgroup label="{{ 'Pharmacy: ' . $pharmacy->pharmacy_name }}">
                                     @foreach ($pharmacy->doctors as $doctor)
@@ -88,30 +88,30 @@
                                 </optgroup>
                                 @endforeach
                             @endif
-                            @if (auth()->user()->hasRole('doctor'))
-                                <option value="{{ auth()->user()->doctor->id }}" selected>{{ auth()->user()->name }}
+                            @if (OidcIdentity::user()->hasRole('doctor'))
+                                <option value="{{ OidcIdentity::user()->doctor->id }}" selected>{{ OidcIdentity::user()->name }}
                                 </option>
                             @endif
-                            @if (auth()->user()->hasRole('pharmacy'))
+                            @if (OidcIdentity::user()->hasRole('pharmacy'))
                                 <option value="" selected>
-                                    {{ auth()->user()->name }}</option>
+                                    {{ OidcIdentity::user()->name }}</option>
                             @endif
                         </select>
                     </div>
                     <div class="col-md-6 mb-2">
                         <label for="createOrderCreator" class="form-label">Order Creator</label>
-                        @if (auth()->user()->hasRole('admin'))
+                        @if (OidcIdentity::user()->hasRole('admin'))
                             <select name="creator_type" id="createOrderCreator" class="form-control">
                                 <option value="client">client</option>
                                 <option value="doctor">doctor</option>
                                 <option value="pharmacy">pharmacy</option>
                             </select>
                         @endif
-                        @if (auth()->user()->hasRole('pharmacy'))
+                        @if (OidcIdentity::user()->hasRole('pharmacy'))
                             <input name="creator_type" id="createOrderCreator" value="pharmacy" class="form-control"
                                 readonly>
                         @endif
-                        @if (auth()->user()->hasRole('doctor'))
+                        @if (OidcIdentity::user()->hasRole('doctor'))
                             <input name="creator_type" id="createOrderCreator" value="doctor" class="form-control"
                                 readonly>
                         @endif

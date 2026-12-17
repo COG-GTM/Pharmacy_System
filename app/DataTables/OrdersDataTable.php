@@ -2,10 +2,10 @@
 
 namespace App\DataTables;
 
+use App\Auth\OidcIdentity;
 use App\Models\Area;
 use App\Models\Order;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
-use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
 use Yajra\DataTables\Html\Button;
@@ -106,14 +106,14 @@ class OrdersDataTable extends DataTable
 
     public function query(Order $model): QueryBuilder
     {
-        if (Auth::user()->hasRole('pharmacy')) {
-            return $model->newQuery()->where('pharmacy_id', Auth::user()->pharmacy->id);
+        if (OidcIdentity::user()->hasRole('pharmacy')) {
+            return $model->newQuery()->where('pharmacy_id', OidcIdentity::user()->pharmacy->id);
         }
-        elseif(Auth::user()->hasRole('admin')){
+        elseif(OidcIdentity::user()->hasRole('admin')){
             return $model->newQuery();
         }
-        elseif (Auth::user()->hasRole('doctor')) {
-            return $model->newQuery()->where('pharmacy_id', Auth::user()->doctor->pharmacy_id);
+        elseif (OidcIdentity::user()->hasRole('doctor')) {
+            return $model->newQuery()->where('pharmacy_id', OidcIdentity::user()->doctor->pharmacy_id);
         }
 
 
@@ -153,7 +153,7 @@ class OrdersDataTable extends DataTable
             Column::computed('doctor_id')->title('doctor'),
             Column::make('price')->addClass('text-center')->addClass('align-middle'),
         ];
-        if (Auth::user()->hasRole('admin')) {
+        if (OidcIdentity::user()->hasRole('admin')) {
             $columns = array_merge($columns, [
                 Column::make('creator_type')->title('Creator')->addClass('text-center')->addClass('align-middle'),
                 Column::computed('Pharmacy')->addClass('text-center')->addClass('align-middle'),

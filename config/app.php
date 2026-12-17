@@ -213,7 +213,8 @@ return [
 
     'aliases' => Facade::defaultAliases()->merge([
         'DataTables' => Yajra\DataTables\Facades\DataTables::class,
-        'Countries' => Webpatser\Countries\CountriesFacade::class
+        'Countries' => Webpatser\Countries\CountriesFacade::class,
+        'OidcIdentity' => App\Auth\OidcIdentity::class,
     ])->toArray(),
 
 ];

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Auth\OidcIdentity;
 use App\DataTables\DoctorsDataTable;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreDoctorRequest;
@@ -19,14 +20,14 @@ class DoctorController extends Controller
 {
     public function index(DoctorsDataTable $dataTable)
     {
-        if(auth()->user()->hasRole('admin')){
+        if(OidcIdentity::user()->hasRole('admin')){
             $pharmacies = Pharmacy::all();
             $doctors = Doctor::all();
-        }elseif(auth()->user()->hasRole('pharmacy')){
-            $pharmacies = Pharmacy::where('user_id', auth()->user()->id)->get();
+        }elseif(OidcIdentity::user()->hasRole('pharmacy')){
+            $pharmacies = Pharmacy::where('user_id', OidcIdentity::user()->id)->get();
             $doctors = Doctor::all();
         }else{
-            $doctors = Doctor::where('user_id', auth()->user()->id)->firstOrFail();
+            $doctors = Doctor::where('user_id', OidcIdentity::user()->id)->firstOrFail();
             $pharmacies = Pharmacy::where('id', $doctors->pharmacy_id)->get();
         }
 
@@ -87,11 +88,11 @@ class DoctorController extends Controller
     public function show($id)
     {
         $doctor = Doctor::where('id', $id)->firstOrFail();
-        if(auth()->user()->hasRole('admin')){
+        if(OidcIdentity::user()->hasRole('admin')){
             $pharmacies = Pharmacy::all();
         }
-        elseif(auth()->user()->hasRole('pharmacy')){
-            $pharmacies = Pharmacy::where('user_id', auth()->user()->id)->get();
+        elseif(OidcIdentity::user()->hasRole('pharmacy')){
+            $pharmacies = Pharmacy::where('user_id', OidcIdentity::user()->id)->get();
         }else{
             $pharmacies = Pharmacy::where('id', $doctor->pharmacy_id)->get();
         }

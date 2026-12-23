@@ -14,4 +14,9 @@ class LaravelUpgradeTest extends TestCase
         $this->assertStringContainsString('$(function(){', $script);
         $this->assertStringNotContainsString('DOMContentLoaded', $script);
     }
+
+    public function test_verification_form_posts_to_the_web_resend_route()
+    {
+        $this->assertSame(url('/email/resend'), route('verification.resend'));
+    }
 }

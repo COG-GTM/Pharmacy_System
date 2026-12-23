@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c08ae93508d99b4aea698f219308eb68",
+    "content-hash": "0e0269c824447613c8681001ed16e1f3",
     "packages": [
         {
             "name": "brick/math",
@@ -7486,44 +7486,29 @@
         },
         {
             "name": "webpatser/laravel-countries",
-            "version": "dev-master",
+            "version": "1.5.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webpatser/laravel-countries.git",
-                "reference": "c74fff9d3a99f87ddcc455cd02b87e7e2a90353d"
+                "reference": "000d7aaa67a1eb488275feafe6ab74a6b7544e84"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webpatser/laravel-countries/zipball/c74fff9d3a99f87ddcc455cd02b87e7e2a90353d",
-                "reference": "c74fff9d3a99f87ddcc455cd02b87e7e2a90353d",
+                "url": "https://api.github.com/repos/webpatser/laravel-countries/zipball/000d7aaa67a1eb488275feafe6ab74a6b7544e84",
+                "reference": "000d7aaa67a1eb488275feafe6ab74a6b7544e84",
                 "shasum": ""
             },
             "require": {
-                "illuminate/database": "^11.0|^12.0|^13.0",
-                "illuminate/support": "^11.0|^12.0|^13.0",
-                "php": "^8.2"
+                "php": ">=5.3.0"
             },
-            "require-dev": {
-                "orchestra/testbench": "^10.0|^11.0",
-                "pestphp/pest": "^4.0",
-                "pestphp/pest-plugin-laravel": "^4.0"
-            },
-            "default-branch": true,
             "type": "library",
-            "extra": {
-                "laravel": {
-                    "aliases": {
-                        "Countries": "Webpatser\\Countries\\CountriesFacade"
-                    },
-                    "providers": [
-                        "Webpatser\\Countries\\CountriesServiceProvider"
-                    ]
-                }
-            },
             "autoload": {
-                "psr-4": {
-                    "Webpatser\\Countries\\": "src/"
-                }
+                "psr-0": {
+                    "Webpatser\\Countries": "src/"
+                },
+                "classmap": [
+                    "src/commands"
+                ]
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
@@ -7533,7 +7518,7 @@
                 {
                     "name": "Christoph Kempen",
                     "email": "christoph@downsized.nl",
-                    "homepage": "https://downsized.nl/",
+                    "homepage": "http://downsized.nl/",
                     "role": "developer"
                 },
                 {
@@ -7541,12 +7526,10 @@
                     "role": "developer"
                 }
             ],
-            "description": "Modern Laravel Countries package providing ISO 3166-2, ISO 3166-3, currency, capital and more for all countries. Compatible with Laravel 11.x, 12.x, and 13.x.",
+            "description": "Laravel Countries is a bundle for Laravel, providing Almost ISO 3166_2, 3166_3, currency, Capital and more for all countries.",
             "homepage": "https://github.com/webpatser/laravel-countries",
             "keywords": [
-                "capitals",
                 "countries",
-                "currency",
                 "iso_3166_2",
                 "iso_3166_3",
                 "laravel"
@@ -7555,8 +7538,8 @@
                 "issues": "https://github.com/webpatser/laravel-countries/issues",
                 "source": "https://github.com/webpatser/laravel-countries"
             },
-            "time": "2026-09-22T18:31:50+00:00",
-            "published-time": "2026-09-22T18:31:54+00:00"
+            "time": "2018-05-16T06:37:24+00:00",
+            "published-time": "2018-05-16T06:40:37+00:00"
         },
         {
             "name": "yajra/laravel-datatables-buttons",
@@ -10990,9 +10973,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "webpatser/laravel-countries": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

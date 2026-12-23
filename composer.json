@@ -16,7 +16,7 @@
         "maatwebsite/excel": "^3.1",
         "spatie/laravel-permission": "^6.0",
         "stripe/stripe-php": "^10.12",
-        "webpatser/laravel-countries": "dev-master",
+        "webpatser/laravel-countries": "^1.5",
         "yajra/laravel-datatables-buttons": "^12.0",
         "yajra/laravel-datatables-editor": "^12.0",
         "yajra/laravel-datatables-fractal": "^12.0",

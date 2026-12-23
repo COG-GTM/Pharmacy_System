@@ -28,7 +28,7 @@ Route::middleware(['auth.oidc', 'role:client'])->get('/user', function (Request 
 
 Route::post('/register', [AuthController::class, 'register'])->name('auth.register');
 Route::post('/login', [AuthController::class, 'getToken'])->name('auth.getToken'); // /sanctum/token
-Route::get('email/resend/{id}', [AuthController::class, 'resend'])->name('verification.resend');
+Route::get('email/resend/{id}', [AuthController::class, 'resend'])->name('api.verification.resend');
 
 Route::middleware(['auth.oidc', 'role:client'])->group(function () {
 

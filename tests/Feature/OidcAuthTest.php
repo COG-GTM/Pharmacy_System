@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\Oidc\OidcClient;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Auth\AuthenticationException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 use Tests\Traits\OidcTokens;
 
@@ -78,9 +79,7 @@ class OidcAuthTest extends TestCase
             ->assertUnauthorized();
     }
 
-    /**
-     * @dataProvider invalidClaims
-     */
+    #[DataProvider('invalidClaims')]
     public function test_api_rejects_invalid_claims(array $claims)
     {
         $this->withToken($this->oidcToken($claims))
@@ -89,7 +88,7 @@ class OidcAuthTest extends TestCase
             ->assertJson(['error' => 'invalid_token']);
     }
 
-    public function invalidClaims(): array
+    public static function invalidClaims(): array
     {
         return [
             'expired' => [['exp' => time() - 3600]],

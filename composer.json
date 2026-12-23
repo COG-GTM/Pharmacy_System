@@ -5,30 +5,31 @@
     "keywords": ["framework", "laravel"],
     "license": "MIT",
     "require": {
-        "php": "^8.0.2",
+        "php": ">=8.3 <8.5",
         "cybercog/laravel-ban": "^4.8",
         "guzzlehttp/guzzle": "^7.2",
         "jumbojett/openid-connect-php": "^1.0",
-        "laravel/framework": "^9.19",
-        "laravel/sanctum": "^3.2",
+        "laravel/framework": "^12.78",
+        "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.7",
         "laravel/ui": "^4.2",
         "maatwebsite/excel": "^3.1",
-        "spatie/laravel-permission": "^5.10",
+        "spatie/laravel-permission": "^6.0",
         "stripe/stripe-php": "^10.12",
-        "webpatser/laravel-countries": "dev-master",
-        "yajra/laravel-datatables": "^9.0",
-        "yajra/laravel-datatables-oracle": "^10.4"
+        "webpatser/laravel-countries": "^2.2",
+        "yajra/laravel-datatables-buttons": "^12.1",
+        "yajra/laravel-datatables-html": "^12.0",
+        "yajra/laravel-datatables-oracle": "^12.0"
     },
     "require-dev": {
-        "beyondcode/laravel-er-diagram-generator": "^2.0",
+        "beyondcode/laravel-er-diagram-generator": "^6.0",
         "fakerphp/faker": "^1.9.1",
         "laravel/pint": "^1.0",
         "laravel/sail": "^1.0.1",
         "mockery/mockery": "^1.4.4",
-        "nunomaduro/collision": "^6.1",
-        "phpunit/phpunit": "^9.5.10",
-        "spatie/laravel-ignition": "^1.0"
+        "nunomaduro/collision": "^8.1",
+        "phpunit/phpunit": "^11.5",
+        "spatie/laravel-ignition": "^2.0"
     },
     "autoload": {
         "psr-4": {

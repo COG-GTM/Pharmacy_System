@@ -28,6 +28,7 @@ We Hope That You are enjoying Watching Our Demo Video
 
 ## INSTALLATION
 <pre>
+- Requires PHP 8.2, 8.3 or 8.4
 - git clone 
 - Composer install
 - npm install
